@@ -48,7 +48,7 @@ const SEO = ({ title, description, image, url, type = "website" }) => {
         "@id": `${siteUrl}/#person`,
         name: author,
         url: siteUrl,
-        jobTitle: "Full-Stack Developer & ERP Solutions Architect",
+        jobTitle: "Full-Stack & Odoo Developer",
         worksFor: {
           "@type": "Organization",
           name: "ATNER · ATLAS ENERGIE",
@@ -61,7 +61,6 @@ const SEO = ({ title, description, image, url, type = "website" }) => {
         sameAs: [
           "https://github.com/SohaibArbiBakcha",
           "https://www.linkedin.com/in/sohaibarbibakcha",
-          "https://www.instagram.com/sohaib.arbi/",
         ],
         knowsAbout: [
           "React",

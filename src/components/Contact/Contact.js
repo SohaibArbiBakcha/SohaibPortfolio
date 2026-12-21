@@ -1,5 +1,7 @@
 import React from "react"
+import { FaEnvelope, FaLinkedin } from "react-icons/fa"
 import styles from "../../css/contact.module.css"
+import { EMAIL, LINKEDIN_URL } from "../../constants/socialIcon"
 
 const Contact = () => (
   <section className={styles.contact}>
@@ -13,6 +15,16 @@ const Contact = () => (
           &mdash; I&apos;d love to hear from you.
         </p>
         <div className={styles.contactItems}>
+          <div className={styles.contactItem}>
+            <FaEnvelope />
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <div className={styles.contactItem}>
+            <FaLinkedin />
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              linkedin.com/in/sohaibarbibakcha
+            </a>
+          </div>
           <div className={styles.contactItem}>
             <span>📍</span>
             <span>Morocco</span>

@@ -37,6 +37,14 @@ const skills = [
   "SASS",
 ]
 
+// About text: first 3 paragraphs of the LinkedIn "About" section.
+// TODO: replace with the exact LinkedIn wording.
+const bio = [
+  "I build the software businesses run on: ERP systems, internal tools and full-stack web applications that real teams use every day.",
+  "At ATNER (ATLAS ENERGIE) I develop and customize Odoo modules, build MERN stack applications, and connect the business to the hardware it relies on, from access control to GPS fleet tracking.",
+  "I care about software that stays simple to use and simple to maintain, and about shipping it end to end: database, backend, interface and deployment.",
+]
+
 const About = ({ className }) => {
   const data = useStaticQuery(myQuery)
   return (
@@ -49,20 +57,15 @@ const About = ({ className }) => {
           </div>
         </article>
         <article className={styles.aboutInfo}>
-          <h3 className={styles.role}>
-            Full-Stack Developer &amp; ERP Solutions Architect
-          </h3>
+          <h3 className={styles.role}>Full-Stack &amp; Odoo Developer</h3>
           <p className={styles.company}>
             📍 Morocco &nbsp;·&nbsp; ATNER (ATLAS ENERGIE)
           </p>
-          <p className={styles.bio}>
-            I specialize in building robust enterprise solutions that bridge
-            modern web technologies with traditional ERP systems. Currently
-            developing cutting-edge MERN stack applications while managing and
-            customizing Odoo &amp; Sage ERP platforms — including IoT
-            integrations, GPS tracking systems, facial recognition access
-            control, and automated PowerShell workflows.
-          </p>
+          {bio.map((paragraph, i) => (
+            <p key={i} className={styles.bio}>
+              {paragraph}
+            </p>
+          ))}
           <div className={styles.skillsGrid}>
             {skills.map((s, i) => (
               <span key={i} className={styles.skill}>

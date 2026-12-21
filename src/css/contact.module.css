@@ -61,6 +61,23 @@
   flex-shrink: 0;
 }
 
+.contactItem svg {
+  font-size: 1.1rem;
+  color: #f5e51b;
+  flex-shrink: 0;
+}
+
+.contactItem a {
+  color: #ddd;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s;
+}
+
+.contactItem a:hover {
+  color: #f5e51b;
+}
+
 /* ── Right form panel ── */
 .form {
   background: #161616;

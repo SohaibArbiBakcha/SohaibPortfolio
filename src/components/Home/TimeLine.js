@@ -9,10 +9,16 @@ const entries = [
     date: "2022 – Present",
     live: true,
     label: "WORK",
-    title: "Full-Stack Developer & ERP Solutions Architect",
+    title: "Full-Stack Developer & Development Lead",
     subtitle: "ATNER · ATLAS ENERGIE, Morocco",
-    description:
-      "Building MERN stack applications and custom Odoo modules for French business compliance. Implemented facial recognition access control (Raspberry Pi 4 + ESP32 + RFID), GPS tracking (Traccar), cheque/card payment systems, and automated PowerShell database backups.",
+    // TODO: match the 5 bullets on LinkedIn word for word.
+    bullets: [
+      "Lead development of the company's internal software, from requirements to deployment.",
+      "Build and customize Odoo modules, including French business compliance features.",
+      "Develop MERN stack applications (MongoDB, Express, React, Node.js) for internal teams.",
+      "Built a facial recognition access control system (Raspberry Pi 4, ESP32, RFID) and GPS fleet tracking with Traccar.",
+      "Implemented cheque and card payment workflows and automated database backups with PowerShell.",
+    ],
     tags: [
       "React",
       "Node.js",
@@ -44,10 +50,13 @@ const entries = [
     date: "2021 – 2022",
     live: false,
     label: "WORK",
-    title: "Freelance Developer & Self-Learning",
+    title: "Freelance Full-Stack Developer",
     subtitle: "Remote",
-    description:
-      "Delivered medium-scale web projects. Deepened expertise in the MERN stack, REST APIs, responsive design, and modern JS tooling.",
+    // TODO: match the 2 bullets on LinkedIn word for word.
+    bullets: [
+      "Built and delivered web applications for clients with the MERN stack and REST APIs.",
+      "Handled projects end to end: requirements, responsive interfaces, backend and deployment.",
+    ],
     tags: ["React", "Node.js", "Express", "MongoDB", "JavaScript"],
     icon: <FaCode />,
     type: "work",
@@ -205,7 +214,14 @@ const TimeLine = () => {
               )}
               <CardTitle>{entry.title}</CardTitle>
               <Subtitle>{entry.subtitle}</Subtitle>
-              <Desc>{entry.description}</Desc>
+              {entry.description && <Desc>{entry.description}</Desc>}
+              {entry.bullets && (
+                <Bullets>
+                  {entry.bullets.map((b, j) => (
+                    <li key={j}>{b}</li>
+                  ))}
+                </Bullets>
+              )}
               <Tags>
                 {entry.tags.map((tag, j) => (
                   <Tag key={j}>{tag}</Tag>
@@ -408,6 +424,27 @@ const Desc = styled.p`
   font-size: 0.875rem;
   line-height: 1.75;
   margin-bottom: 1rem;
+`
+
+const Bullets = styled.ul`
+  color: #999;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+
+  li::before {
+    content: "▹";
+    position: absolute;
+    left: -1.1rem;
+    color: #f5e51b;
+  }
 `
 
 const Tags = styled.div`

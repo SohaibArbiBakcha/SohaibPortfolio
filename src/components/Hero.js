@@ -1,18 +1,12 @@
 import React from "react"
 import styled, { keyframes } from "styled-components"
 import AniLink from "gatsby-plugin-transition-link/AniLink"
-import Typed from "react-typed"
 import Particles from "react-particles-js"
 import socialIcon from "../constants/socialIcon"
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(30px); }
   to   { opacity: 1; transform: translateY(0); }
-`
-
-const fadeLeft = keyframes`
-  from { opacity: 0; transform: translateX(-30px); }
-  to   { opacity: 1; transform: translateX(0); }
 `
 
 const bounce = keyframes`
@@ -50,16 +44,6 @@ const Content = styled.div`
   padding: 2rem 1rem;
 `
 
-const Greeting = styled.p`
-  color: var(--turbo);
-  font-size: 1rem;
-  letter-spacing: 10px;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  opacity: 0;
-  animation: ${fadeLeft} 0.7s ease 0.2s forwards;
-`
-
 const Name = styled.h1`
   color: var(--mainWhite);
   font-size: clamp(2.2rem, 6vw, 4.5rem);
@@ -70,16 +54,17 @@ const Name = styled.h1`
   animation: ${fadeUp} 0.7s ease 0.5s forwards;
 `
 
-const RoleWrapper = styled.div`
-  color: #aaa;
-  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
+const Tagline = styled.p`
+  color: #bbb;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  letter-spacing: 1px;
+  max-width: 34ch;
+  margin: 0 auto 1.75rem;
+  line-height: 1.5;
   opacity: 0;
   animation: ${fadeUp} 0.7s ease 0.8s forwards;
 
-  .typed-cursor {
+  span {
     color: var(--turbo);
   }
 `
@@ -114,6 +99,10 @@ const Socials = styled.div`
 `
 
 const CTAWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   opacity: 0;
   animation: ${fadeUp} 0.7s ease 1.4s forwards;
 
@@ -132,6 +121,18 @@ const CTAWrapper = styled.div`
     &:hover {
       background: var(--turbo);
       color: #111;
+    }
+  }
+
+  a.secondary {
+    border-color: #555;
+    color: #ccc;
+    animation: none;
+
+    &:hover {
+      border-color: var(--turbo);
+      background: transparent;
+      color: var(--turbo);
     }
   }
 `
@@ -188,36 +189,47 @@ const particlesConfig = {
   retina_detect: true,
 }
 
+const scrollToProjects = e => {
+  const target = document.getElementById("projects")
+  if (!target) return
+  e.preventDefault()
+  target.scrollIntoView({ behavior: "smooth", block: "start" })
+}
+
 const Hero = () => (
   <Wrapper>
     <ParticlesBg params={particlesConfig} />
     <Content>
-      <Greeting>Hello, I&apos;m</Greeting>
-      <Name>Sohaib Arbi Bakcha</Name>
-      <RoleWrapper>
-        <Typed
-          strings={[
-            "Front End Developer",
-            "Back End Developer",
-            "Open To Work",
-          ]}
-          typeSpeed={40}
-          backSpeed={60}
-          stopDelay={5000}
-          loop
-        />
-      </RoleWrapper>
+      <Name>Hi, I&rsquo;m Sohaib.</Name>
+      <Tagline>
+        I build the <span>software businesses run on</span>.
+      </Tagline>
       <Divider />
       <Socials>
         {socialIcon.map((item, i) => (
-          <a key={i} href={item.url} target="_blank" rel="noreferrer">
+          <a
+            key={i}
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={item.label}
+          >
             {item.icon}
           </a>
         ))}
       </Socials>
       <CTAWrapper>
-        <AniLink cover bg="#111" direction="up" to="/contact">
-          Tell me your idea
+        <a href="#projects" onClick={scrollToProjects}>
+          See my work
+        </a>
+        <AniLink
+          cover
+          bg="#111"
+          direction="up"
+          to="/contact"
+          className="secondary"
+        >
+          Contact
         </AniLink>
       </CTAWrapper>
     </Content>
