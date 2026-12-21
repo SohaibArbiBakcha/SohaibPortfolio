@@ -37,8 +37,23 @@
   border: 1px solid rgba(245, 229, 27, 0.12);
 }
 
+.imgContainer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
 .aboutInfo {
   margin-top: 2rem;
+}
+
+.roleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 
 .role {
@@ -46,8 +61,44 @@
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: 1px;
-  margin-bottom: 0.4rem;
   line-height: 1.4;
+  margin: 0;
+}
+
+.openToWork {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #22c55e;
+  font-size: 0.68rem;
+  font-family: "Fira Code", monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.openToWork::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: blink 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
 }
 
 .company {
