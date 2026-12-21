@@ -9,10 +9,15 @@ const entries = [
     date: "2022 – Present",
     live: true,
     label: "WORK",
-    title: "Full-Stack Developer & ERP Solutions Architect",
+    title: "Full-Stack Developer & Development Lead",
     subtitle: "ATNER · ATLAS ENERGIE, Morocco",
-    description:
-      "Building MERN stack applications and custom Odoo modules for French business compliance. Implemented facial recognition access control (Raspberry Pi 4 + ESP32 + RFID), GPS tracking (Traccar), cheque/card payment systems, and automated PowerShell database backups.",
+    bullets: [
+      "Built custom Odoo modules for French business compliance",
+      "Built a GPS fleet tracking platform on Traccar",
+      "Delivered face-recognition access control and payment features",
+      "Automated server backups with PowerShell",
+      "Built internal web apps with React, Node.js and MongoDB",
+    ],
     tags: [
       "React",
       "Node.js",
@@ -44,10 +49,12 @@ const entries = [
     date: "2021 – 2022",
     live: false,
     label: "WORK",
-    title: "Freelance Developer & Self-Learning",
+    title: "Freelance Full-Stack Developer",
     subtitle: "Remote",
-    description:
-      "Delivered medium-scale web projects. Deepened expertise in the MERN stack, REST APIs, responsive design, and modern JS tooling.",
+    bullets: [
+      "Delivered web projects for 9 clients, from first idea to launch",
+      "Built REST APIs and responsive React front ends",
+    ],
     tags: ["React", "Node.js", "Express", "MongoDB", "JavaScript"],
     icon: <FaCode />,
     type: "work",
@@ -205,7 +212,14 @@ const TimeLine = () => {
               )}
               <CardTitle>{entry.title}</CardTitle>
               <Subtitle>{entry.subtitle}</Subtitle>
-              <Desc>{entry.description}</Desc>
+              {entry.description && <Desc>{entry.description}</Desc>}
+              {entry.bullets && (
+                <Bullets>
+                  {entry.bullets.map((b, j) => (
+                    <li key={j}>{b}</li>
+                  ))}
+                </Bullets>
+              )}
               <Tags>
                 {entry.tags.map((tag, j) => (
                   <Tag key={j}>{tag}</Tag>
@@ -408,6 +422,27 @@ const Desc = styled.p`
   font-size: 0.875rem;
   line-height: 1.75;
   margin-bottom: 1rem;
+`
+
+const Bullets = styled.ul`
+  color: #999;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+
+  li::before {
+    content: "▹";
+    position: absolute;
+    left: -1.1rem;
+    color: #f5e51b;
+  }
 `
 
 const Tags = styled.div`

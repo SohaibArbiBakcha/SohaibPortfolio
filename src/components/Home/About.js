@@ -24,6 +24,13 @@ const skills = [
   "SASS",
 ]
 
+// First 3 paragraphs of the LinkedIn "About" section.
+const bio = [
+  "Full-stack developer with 5 years of experience building business software: ERP, fleet tracking, access control and internal web applications.",
+  "As development lead at ATNER (Atlas Energie), I design and deliver custom Odoo modules for French regulatory compliance, a GPS fleet tracking platform built on Traccar, face-recognition access control and payment features. I also automate infrastructure tasks such as server backups with PowerShell.",
+  "Before ATNER, I delivered web applications for 9 freelance clients using React, Node.js and MongoDB.",
+]
+
 const About = ({ className }) => {
   return (
     <section className={styles.about}>
@@ -35,23 +42,15 @@ const About = ({ className }) => {
           </div>
         </article>
         <article className={styles.aboutInfo}>
-          <div className={styles.roleRow}>
-            <h3 className={styles.role}>
-              Backend Developer &amp; Frontend Developer
-            </h3>
-            <span className={styles.openToWork}>Open to Work</span>
-          </div>
+          <h3 className={styles.role}>Full-Stack &amp; Odoo Developer</h3>
           <p className={styles.company}>
             📍 Morocco &nbsp;·&nbsp; ATNER (ATLAS ENERGIE)
           </p>
-          <p className={styles.bio}>
-            Full-Stack Developer with solid experience building end-to-end web
-            applications — from REST APIs and server-side logic with Node.js
-            &amp; Express, to modern reactive UIs with React. I also manage and
-            customize ERP systems (Odoo, Sage) and build IoT integrations, GPS
-            tracking systems, and automation workflows. Currently open to new
-            opportunities.
-          </p>
+          {bio.map((paragraph, i) => (
+            <p key={i} className={styles.bio}>
+              {paragraph}
+            </p>
+          ))}
           <div className={styles.skillsGrid}>
             {skills.map((s, i) => (
               <span key={i} className={styles.skill}>

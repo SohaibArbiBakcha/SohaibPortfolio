@@ -1,18 +1,12 @@
 import React from "react"
 import styled, { keyframes } from "styled-components"
 import AniLink from "gatsby-plugin-transition-link/AniLink"
-import Typed from "react-typed"
 import Particles from "react-particles-js"
 import socialIcon from "../constants/socialIcon"
 
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(30px); }
   to   { opacity: 1; transform: translateY(0); }
-`
-
-const fadeLeft = keyframes`
-  from { opacity: 0; transform: translateX(-30px); }
-  to   { opacity: 1; transform: translateX(0); }
 `
 
 const bounce = keyframes`
@@ -50,16 +44,6 @@ const Content = styled.div`
   padding: 2rem 1rem;
 `
 
-const Greeting = styled.p`
-  color: var(--turbo);
-  font-size: 1rem;
-  letter-spacing: 10px;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  opacity: 0;
-  animation: ${fadeLeft} 0.7s ease 0.2s forwards;
-`
-
 const Name = styled.h1`
   color: var(--mainWhite);
   font-size: clamp(2.2rem, 6vw, 4.5rem);
@@ -70,66 +54,18 @@ const Name = styled.h1`
   animation: ${fadeUp} 0.7s ease 0.5s forwards;
 `
 
-const RoleWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1.75rem;
-  opacity: 0;
-  animation: ${fadeUp} 0.6s ease 0.8s forwards;
-`
-
-const Terminal = styled.div`
-  font-family: "Fira Code", "Courier New", monospace;
-  font-size: clamp(0.9rem, 2.5vw, 1.15rem);
-  color: #ccc;
+const Tagline = styled.p`
+  color: #bbb;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
   letter-spacing: 1px;
+  max-width: 34ch;
+  margin: 0 auto 1.75rem;
+  line-height: 1.5;
+  opacity: 0;
+  animation: ${fadeUp} 0.7s ease 0.8s forwards;
 
-  .prompt {
+  span {
     color: var(--turbo);
-    margin-right: 0.5rem;
-    user-select: none;
-  }
-
-  .typed-cursor {
-    color: var(--turbo);
-    font-weight: 300;
-  }
-`
-
-const OpenBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  color: #22c55e;
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  font-family: "Fira Code", monospace;
-
-  &::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #22c55e;
-    animation: heroBlink 1.4s ease-in-out infinite;
-    flex-shrink: 0;
-  }
-
-  @keyframes heroBlink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.2;
-    }
   }
 `
 
@@ -163,6 +99,10 @@ const Socials = styled.div`
 `
 
 const CTAWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   opacity: 0;
   animation: ${fadeUp} 0.7s ease 1.4s forwards;
 
@@ -181,6 +121,18 @@ const CTAWrapper = styled.div`
     &:hover {
       background: var(--turbo);
       color: #111;
+    }
+  }
+
+  a.secondary {
+    border-color: #555;
+    color: #ccc;
+    animation: none;
+
+    &:hover {
+      border-color: var(--turbo);
+      background: transparent;
+      color: var(--turbo);
     }
   }
 `
@@ -237,41 +189,47 @@ const particlesConfig = {
   retina_detect: true,
 }
 
+const scrollToProjects = e => {
+  const target = document.getElementById("projects")
+  if (!target) return
+  e.preventDefault()
+  target.scrollIntoView({ behavior: "smooth", block: "start" })
+}
+
 const Hero = () => (
   <Wrapper>
     <ParticlesBg params={particlesConfig} />
     <Content>
-      <Greeting>Hello, I&apos;m</Greeting>
-      <Name>Sohaib Arbi Bakcha</Name>
-      <RoleWrapper>
-        <Terminal>
-          <span className="prompt">{">"}</span>
-          <Typed
-            strings={[
-              "Full-Stack Developer",
-              "ERP Solutions Architect",
-              "IoT Engineer",
-              "Machine Learning Engineer",
-            ]}
-            typeSpeed={55}
-            backSpeed={35}
-            backDelay={2200}
-            loop
-          />
-        </Terminal>
-        <OpenBadge>Open to Work</OpenBadge>
-      </RoleWrapper>
+      <Name>Hi, I&rsquo;m Sohaib.</Name>
+      <Tagline>
+        I build the <span>software businesses run on</span>.
+      </Tagline>
       <Divider />
       <Socials>
         {socialIcon.map((item, i) => (
-          <a key={i} href={item.url} target="_blank" rel="noreferrer">
+          <a
+            key={i}
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={item.label}
+          >
             {item.icon}
           </a>
         ))}
       </Socials>
       <CTAWrapper>
-        <AniLink cover bg="#111" direction="up" to="/contact">
-          Tell me your idea
+        <a href="#projects" onClick={scrollToProjects}>
+          See my work
+        </a>
+        <AniLink
+          cover
+          bg="#111"
+          direction="up"
+          to="/contact"
+          className="secondary"
+        >
+          Contact
         </AniLink>
       </CTAWrapper>
     </Content>

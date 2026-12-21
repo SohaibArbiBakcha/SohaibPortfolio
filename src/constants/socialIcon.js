@@ -1,17 +1,19 @@
 import React from "react"
-import { FaLinkedin, FaInstagram, FaGithub } from "react-icons/fa"
+import { FaLinkedin, FaGithub } from "react-icons/fa"
+
+export const EMAIL = "sohaibbakcha@gmail.com"
+export const LINKEDIN_URL = "https://www.linkedin.com/in/sohaibarbibakcha"
+export const GITHUB_URL = "https://github.com/SohaibArbiBakcha"
 
 export default [
   {
+    label: "GitHub",
     icon: <FaGithub />,
-    url: "https://github.com/SohaibArbiBakcha",
+    url: GITHUB_URL,
   },
   {
+    label: "LinkedIn",
     icon: <FaLinkedin />,
-    url: "https://www.linkedin.com/in/sohaibarbibakcha",
-  },
-  {
-    icon: <FaInstagram />,
-    url: "https://www.instagram.com/sohaib.arbi/",
+    url: LINKEDIN_URL,
   },
 ]
