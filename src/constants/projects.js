@@ -1,39 +1,46 @@
 // The 3 featured projects shown on the home page and the /project page.
-// Screenshots go in static/projects/ and are referenced as "/projects/<file>".
-// Leave `image` empty to show a placeholder frame until a screenshot exists.
-// TODO: confirm these 3 projects and their wording against GitHub.
+// Screenshots live in static/projects/ and are referenced as "/projects/<file>".
+// Leave `image` empty to show a placeholder frame instead.
 export default [
   {
-    title: "Odoo Modules for French Compliance",
+    title: "Notflex",
     problem:
-      "The company's Odoo setup did not cover French business rules, so invoicing and payment work was done by hand outside the ERP.",
+      "I wanted to build a complete streaming-style product, not just a page: real data, many screens, and state that survives a reload.",
     built:
-      "Custom Odoo modules that add the missing compliance features, plus cheque and card payment workflows inside Odoo.",
-    stack: ["Odoo", "Python", "PostgreSQL", "XML"],
-    image: "",
-    repo: "",
+      "A streaming-style web app on the TMDB API for browsing movies, TV shows and anime, with search, a video player with season and episode selection, a watchlist and continue-watching progress saved in the browser.",
+    stack: ["JavaScript", "React", "Vite", "Tailwind CSS", "TMDB API"],
+    image: "/projects/notflex.jpg",
+    repo: "https://github.com/SohaibArbiBakcha/Notflex",
     live: "",
   },
   {
-    title: "Facial Recognition Access Control",
+    title: "Poke-App",
     problem:
-      "Site access relied on manual checks, with no reliable record of who entered and when.",
+      "With more than 1,000 Pokémon, finding the right one by region, type or special form is slow, and comparing them in a battle is guesswork.",
     built:
-      "A door access system that recognizes faces and RFID badges, logs every entry and unlocks the door automatically.",
-    stack: ["Python", "Raspberry Pi 4", "ESP32", "RFID", "OpenCV"],
-    image: "",
-    repo: "",
+      "A Pokédex with search and filters by region, generation, type, legendary or mythical status and special forms, detail pages with evolution chains and type defenses, a battle simulator, and multi-language support.",
+    stack: [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Chart.js",
+      "PokeAPI",
+    ],
+    image: "/projects/poke-app.jpg",
+    repo: "https://github.com/SohaibArbiBakcha/Poke-App",
     live: "",
   },
   {
-    title: "GPS Fleet Tracking",
+    title: "Students AI Usage & Academic Performance",
     problem:
-      "Managers had no live view of company vehicles and no history of their routes.",
+      "Does students' use of AI tools actually relate to better grades, and which factors matter most?",
     built:
-      "A fleet tracking platform built on Traccar with live positions, route history and alerts, connected to the company's internal tools.",
-    stack: ["Traccar", "React", "Node.js", "MongoDB"],
-    image: "",
-    repo: "",
+      "A Python data analysis and machine learning project: data cleaning, exploratory analysis, regression and classification models compared on standard metrics, and an interactive Streamlit dashboard with live predictions.",
+    stack: ["Python", "pandas", "scikit-learn", "seaborn", "Streamlit"],
+    image: "/projects/students-ai.jpg",
+    repo:
+      "https://github.com/SohaibArbiBakcha/Students-AI-Usage-Academic-Performance",
     live: "",
   },
 ]

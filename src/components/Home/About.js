@@ -37,12 +37,11 @@ const skills = [
   "SASS",
 ]
 
-// About text: first 3 paragraphs of the LinkedIn "About" section.
-// TODO: replace with the exact LinkedIn wording.
+// First 3 paragraphs of the LinkedIn "About" section.
 const bio = [
-  "I build the software businesses run on: ERP systems, internal tools and full-stack web applications that real teams use every day.",
-  "At ATNER (ATLAS ENERGIE) I develop and customize Odoo modules, build MERN stack applications, and connect the business to the hardware it relies on, from access control to GPS fleet tracking.",
-  "I care about software that stays simple to use and simple to maintain, and about shipping it end to end: database, backend, interface and deployment.",
+  "Full-stack developer with 5 years of experience building business software: ERP, fleet tracking, access control and internal web applications.",
+  "As development lead at ATNER (Atlas Energie), I design and deliver custom Odoo modules for French regulatory compliance, a GPS fleet tracking platform built on Traccar, face-recognition access control and payment features. I also automate infrastructure tasks such as server backups with PowerShell.",
+  "Before ATNER, I delivered web applications for 9 freelance clients using React, Node.js and MongoDB.",
 ]
 
 const About = ({ className }) => {

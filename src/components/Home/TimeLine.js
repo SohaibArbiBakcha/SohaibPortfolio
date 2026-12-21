@@ -11,13 +11,12 @@ const entries = [
     label: "WORK",
     title: "Full-Stack Developer & Development Lead",
     subtitle: "ATNER · ATLAS ENERGIE, Morocco",
-    // TODO: match the 5 bullets on LinkedIn word for word.
     bullets: [
-      "Lead development of the company's internal software, from requirements to deployment.",
-      "Build and customize Odoo modules, including French business compliance features.",
-      "Develop MERN stack applications (MongoDB, Express, React, Node.js) for internal teams.",
-      "Built a facial recognition access control system (Raspberry Pi 4, ESP32, RFID) and GPS fleet tracking with Traccar.",
-      "Implemented cheque and card payment workflows and automated database backups with PowerShell.",
+      "Built custom Odoo modules for French business compliance",
+      "Built a GPS fleet tracking platform on Traccar",
+      "Delivered face-recognition access control and payment features",
+      "Automated server backups with PowerShell",
+      "Built internal web apps with React, Node.js and MongoDB",
     ],
     tags: [
       "React",
@@ -52,10 +51,9 @@ const entries = [
     label: "WORK",
     title: "Freelance Full-Stack Developer",
     subtitle: "Remote",
-    // TODO: match the 2 bullets on LinkedIn word for word.
     bullets: [
-      "Built and delivered web applications for clients with the MERN stack and REST APIs.",
-      "Handled projects end to end: requirements, responsive interfaces, backend and deployment.",
+      "Delivered web projects for 9 clients, from first idea to launch",
+      "Built REST APIs and responsive React front ends",
     ],
     tags: ["React", "Node.js", "Express", "MongoDB", "JavaScript"],
     icon: <FaCode />,
